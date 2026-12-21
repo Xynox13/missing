@@ -141,6 +141,15 @@ document.querySelectorAll("[data-ui]").forEach(el=>{if(u[el.dataset.ui])el.inner
 document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("active",b.dataset.lang===activeLang));
 missions.forEach((m,i)=>{const x=missionText[activeLang][i];Object.assign(m,{title:x[0],desc:x[1],clue:x[2],question:x[3],answers:x[4],feedback:x[5]})});
 clues.splice(0,clues.length,...clueText[activeLang]);timeline.splice(0,timeline.length,...timelineText[activeLang]);render();renderDialogueGraph();
+const mapCopy={
+ru:{nodes:["КВАРТИРА","АРХИВ","СТАНЦИЯ","ПРИЧАЛ 4"],places:["Квартира Mara","Архив Северного района","Станция наблюдения","Причал 4"],infos:["Последняя подтверждённая точка Mara. Камера на лестнице молчит с 21:18.","Документы основания хранятся здесь. Три папки заменены копиями.","Станция принимает импульсы без адресата. Маршрут законсервирован.","Резервный выход и место передачи одного из поддельных голосов."],routes:["ТИХИЙ ВХОД","ПУБЛИЧНЫЙ МАРШРУТ","ОТСЛЕДИТЬ ИСТОЧНИК"],choose:"Выберите узел",hint:"Маршруты меняются после некоторых решений."},
+de:{nodes:["WOHNUNG","ARCHIV","STATION","PIER 4"],places:["Maras Wohnung","Nordbezirk-Archiv","Überwachungsstation","Pier 4"],infos:["Letzte bestätigte Position Mara. Die Treppenhauskamera schweigt seit 21:18.","Gründungsunterlagen liegen hier. Drei Akten sind Kopien.","Die Station empfängt Impulse ohne Empfänger. Route stillgelegt.","Nebenausgang und Ort einer manipulierten Stimmenübertragung."],routes:["STILLER ZUGANG","ÖFFENTLICHE ROUTE","QUELLE VERFOLGEN"],choose:"Knoten wählen",hint:"Routen ändern sich je nach Entscheidungen."},
+en:{nodes:["APARTMENT","ARCHIVE","STATION","PIER 4"],places:["Mara's apartment","North District archive","Observation station","Pier 4"],infos:["Mara's last confirmed location. Stair camera has been silent since 21:18.","Founding documents are stored here. Three folders are copies.","The station receives impulses without an addressee. Route decommissioned.","Emergency exit and relay point for one of the fake voices."],routes:["QUIET ENTRY","PUBLIC ROUTE","TRACE SOURCE"],choose:"Choose a node",hint:"Routes change after certain decisions."}};
+const mc=mapCopy[activeLang],nodes=[...document.querySelectorAll(".node")];
+nodes.forEach((n,i)=>{n.dataset.place=mc.places[i];n.dataset.info=mc.infos[i];n.setAttribute("aria-label",mc.places[i])});
+document.querySelectorAll(".nodeName").forEach((n,i)=>n.textContent=mc.nodes[i]);
+document.querySelectorAll("[data-route]").forEach((b,i)=>{b.textContent=mc.routes[i];b.dataset.route=mc.routes[i]});
+document.getElementById("mapTitle").textContent=mc.choose;document.getElementById("mapText").textContent=mc.hint;
 }
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{activeLang=b.dataset.lang;localStorage.setItem("pm2_lang",activeLang);localize()}));
 
