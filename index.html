@@ -1,413 +1,79 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PROJECT: MISSING</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>projectmiss1ing — Case 047-A</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
-
-:root {
-  --bg:#080b12; --panel:#111827; --panel2:#172235;
-  --line:#26354b; --text:#edf3ff; --muted:#8494ad;
-  --blue:#55aaff; --cyan:#56e0d0; --red:#ff647c;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;background:
-  radial-gradient(ellipse at 15% 0%,#142b4a 0%,transparent 42%),
-  radial-gradient(ellipse at 100% 70%,#102b35 0%,transparent 35%),var(--bg);
-  color:var(--text);font-family:Manrope,Arial,sans-serif;min-height:100vh;
-}
-button{font:inherit;cursor:pointer}
-.topbar{
-  height:70px;border-bottom:1px solid var(--line);display:flex;
-  align-items:center;justify-content:space-between;padding:0 5%;
-  background:#080b12cc;backdrop-filter:blur(16px);position:sticky;top:0;z-index:5;
-}
-.logo{font-weight:800;letter-spacing:2px;font-size:15px}
-.logo span{color:var(--blue)}
-.status{font:11px 'DM Mono';color:var(--cyan);letter-spacing:1px}
-.langs{display:flex;gap:6px}
-.langs button,.small-btn{
-  background:var(--panel);color:var(--muted);border:1px solid var(--line);
-  padding:7px 10px;border-radius:8px;font-size:11px;
-}
-.langs button.active{color:white;border-color:var(--blue);background:#193252}
-main{max-width:1180px;margin:auto;padding:45px 24px 80px}
-.hero{display:grid;grid-template-columns:1.4fr .6fr;gap:25px;align-items:stretch}
-.eyebrow{font:11px 'DM Mono';letter-spacing:3px;color:var(--cyan)}
-h1{font-size:clamp(42px,7vw,76px);line-height:.98;letter-spacing:-4px;margin:17px 0}
-h1 span{color:var(--blue)}
-.subtitle{color:var(--muted);line-height:1.8;max-width:620px}
-.panel{
-  background:linear-gradient(145deg,#172337ee,#0e1624ee);
-  border:1px solid var(--line);border-radius:18px;padding:24px;
-  box-shadow:0 18px 60px #0003;
-}
-.casebox{display:flex;flex-direction:column;justify-content:space-between;min-height:230px}
-.case-label{font:10px 'DM Mono';color:var(--muted);letter-spacing:2px}
-.case-number{font:36px 'DM Mono';color:var(--cyan);margin:12px 0}
-.case-meta{font-size:12px;color:var(--muted);line-height:2}
-.primary{
-  border:0;border-radius:10px;padding:14px 20px;font-weight:800;
-  color:#06111e;background:linear-gradient(100deg,#5ab2ff,#63e4d4);
-  transition:.2s;box-shadow:0 8px 25px #55aaff22;
-}
-.primary:hover{transform:translateY(-2px);filter:brightness(1.1)}
-.secondary{
-  border:1px solid var(--line);border-radius:10px;padding:12px 17px;
-  background:#172235;color:var(--text);font-weight:700;
-}
-.section-title{display:flex;justify-content:space-between;align-items:end;margin:45px 0 17px}
-.section-title h2{margin:0;font-size:22px}
-.section-title small{color:var(--muted);font:11px 'DM Mono'}
-.progress-wrap{height:7px;background:#1c293b;border-radius:10px;overflow:hidden;margin-top:12px}
-.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:.4s}
-.layout{display:grid;grid-template-columns:1fr 310px;gap:20px;align-items:start}
-.missions{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-.mission{
-  border:1px solid var(--line);background:#111b2b;border-radius:14px;
-  padding:18px;transition:.2s;position:relative;overflow:hidden;
-}
-.mission:hover{border-color:#4b83b9;transform:translateY(-2px)}
-.mission.done{border-color:#2b8c83;background:#102522}
-.mission.locked{opacity:.42;filter:grayscale(.7)}
-.mission-top{display:flex;justify-content:space-between;align-items:center}
-.mission-num{font:11px 'DM Mono';color:var(--blue)}
-.mission-icon{font-size:22px}
-.mission h3{font-size:15px;margin:15px 0 7px}
-.mission p{font-size:12px;line-height:1.6;color:var(--muted);margin:0}
-.tag{display:inline-block;margin-top:14px;font:10px 'DM Mono';color:var(--cyan)}
-.sidebar{display:flex;flex-direction:column;gap:14px}
-.side-title{font:11px 'DM Mono';letter-spacing:2px;color:var(--muted);margin-bottom:14px}
-.stat-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #26354b;font-size:12px}
-.stat-row:last-child{border:0}
-.stat-row span:last-child{font:12px 'DM Mono';color:var(--cyan)}
-.evidence{font-size:12px;line-height:1.6;color:var(--muted);padding:10px 0;border-bottom:1px solid #26354b}
-.evidence:last-child{border:0}
-.evidence b{display:block;color:var(--text);font-size:12px}
-.screen{display:none;animation:appear .35s ease}
-.screen.active{display:block}
-@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.back{background:none;border:0;color:var(--muted);padding:0;margin-bottom:25px}
-.back:hover{color:white}
-.quest-head{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:20px}
-.quest-head h2{font-size:clamp(25px,4vw,38px);margin:8px 0}
-.quest-text{color:#b4c2d7;line-height:1.85;font-size:14px;white-space:pre-line}
-.clue{
-  background:#0b1422;border:1px solid #29415d;border-left:3px solid var(--blue);
-  border-radius:9px;padding:17px;margin:20px 0;color:#c5d6ec;
-  font:13px/1.8 'DM Mono';white-space:pre-line;
-}
-.question{font-size:15px;font-weight:800;margin:23px 0 12px}
-.answer-list{display:grid;gap:9px}
-.answer{
-  padding:14px 16px;text-align:left;background:#121e30;border:1px solid var(--line);
-  border-radius:10px;color:var(--text);font-size:13px;transition:.2s;
-}
-.answer:hover{border-color:var(--blue);background:#192c45}
-.answer.correct{border-color:var(--cyan);background:#10312e}
-.answer.wrong{border-color:var(--red);background:#351c27}
-.feedback{margin-top:14px;font-size:13px;line-height:1.7;min-height:24px}
-.feedback.good{color:var(--cyan)}.feedback.bad{color:var(--red)}
-.quest-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.ending{text-align:center;padding:55px 20px}
-.ending .symbol{font-size:55px}
-.ending h2{font-size:36px}
-.ending p{max-width:600px;margin:15px auto 25px;color:var(--muted);line-height:1.8}
-.footer{margin-top:55px;text-align:center;color:#506078;font:10px 'DM Mono';letter-spacing:2px}
-@media(max-width:800px){
- .hero,.layout{grid-template-columns:1fr}
- .casebox{min-height:180px}
- .sidebar{display:grid;grid-template-columns:1fr 1fr}
-}
-@media(max-width:520px){
- main{padding:30px 15px 60px}
- .missions{grid-template-columns:1fr}
- .sidebar{grid-template-columns:1fr}
- .topbar{padding:0 14px}
- h1{letter-spacing:-2px}
-}
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght:wght@400;500&family=Manrope:wght@400;600;700;800&display=swap');
+:root{--bg:#080708;--panel:#151012;--panel2:#1d1216;--line:#4d3037;--text:#fff5f6;--muted:#b79aa0;--red:#ef3148;--hot:#ff5a68;--cyan:#f2adb6;--green:#65d6aa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% -10%,#54192355,transparent 38%),#080708;color:var(--text);font:15px Manrope,Arial,sans-serif}button,input{font:inherit}.shell{max-width:1220px;margin:auto;padding:0 22px 60px}.top{height:68px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#080708dd;backdrop-filter:blur(16px);z-index:20}.brand{font-weight:800;letter-spacing:2px}.brand i{color:var(--hot);font-style:normal}.top-actions{display:flex;align-items:center;gap:8px}.iconbtn,.lang,.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:8px;padding:8px 10px}.lang.active,.tab.active{color:white;border-color:var(--hot);background:#421923}.system{color:var(--cyan);font:10px "DM Mono";letter-spacing:2px}.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:22px;padding:42px 0 30px}.eyebrow{color:var(--cyan);font:10px "DM Mono";letter-spacing:3px}.hero h1{font-size:clamp(48px,8vw,92px);line-height:.82;letter-spacing:-5px;margin:18px 0}.hero h1 span{color:var(--red)}.hero p{color:var(--muted);line-height:1.8;max-width:680px}.panel{background:linear-gradient(145deg,#1d1316ee,#100b0dee);border:1px solid var(--line);border-radius:16px;padding:22px}.case-card{display:flex;flex-direction:column;justify-content:space-between;min-height:280px}.case-id{color:var(--hot);font:34px "DM Mono"}.meta{color:var(--muted);font-size:12px;line-height:2}.primary{border:0;border-radius:9px;background:linear-gradient(100deg,#9e1f30,#ef3148);color:white;font-weight800;padding:13px 18px}.secondary{border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);padding:11px 15px}.nav{display:flex;gap:7px;overflow:auto;border-bottom:1px solid var(--line);padding:14px 0}.tab{white-space:nowrap}.view{display:none}.view.active{display:block}.grid{display:grid;grid-template-columns:1fr 310px;gap:18px}.chapters{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.chapter{border:1px solid var(--line);background:var(--panel);border-radius:13px;padding:17px;cursor:pointer;position:relative}.chapter.done{border-color:#477b68}.chapter.locked{filter:grayscale(.8);opacity:.45}.chapter h3{font-size:15px;margin:12px 0 6px}.chapter p{color:var(--muted);font-size:12px;line-height:1.55}.chapter-num{color:var(--hot);font:10px "DM Mono"}.stats{display:grid;gap:8px}.stat{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0;font-size:12px}.stat b{color:var(--cyan);font-family:"DM Mono"}h2{margin:24px 0 14px}.progress{height:7px;background:#26171b;border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#b92438,#f05a68);width:0}.quest-back{border:0;background:none;color:var(--muted);padding:0 0 18px}.quest h2{font-size:34px;margin:5px 0 18px}.quest-text{color:#d7c3c7;line-height:1.75;white-space:pre-line}.clue{border-left:3px solid var(--hot);background:#0d090a;padding:16px;margin:17px 0;font:12px/1.75 "DM Mono";white-space:pre-line}.answers{display:grid;gap:8px}.answer{border:1px solid var(--line);background:#190f12;color:white;text-align:left;border-radius:9px;padding:13px}.answer:hover{border-color:var(--hot)}.answer.correct{border-color:var(--green);background:#102019}.answer.wrong{border-color:var(--hot);background:#35151c}.feedback{min-height:22px;color:var(--muted);margin:12px 0}.good{color:var(--green)}.bad{color:var(--hot)}.map-wrap{height:430px;position:relative;overflow:hidden;border-radius:12px;background:linear-gradient(28deg,transparent 49%,#55303a 50%,transparent 51%),linear-gradient(145deg,transparent 49%,#55303a 50%,transparent 51%),#0d090b}.map-wrap:before{content:"";position:absolute;inset:-30%;background:repeating-linear-gradient(90deg,transparent 0 70px,#ffffff08 71px 72px),repeating-linear-gradient(0deg,transparent 0 70px,#ffffff08 71px 72px);transform:rotate(-8deg)}.map-node{position:absolute;width:54px;height:54px;border:1px solid var(--hot);border-radius:50%;background:#1b1114;color:white;font-size:20px;z-index:2;box-shadow:0 0 24px #ef314844}.map-node.active{background:var(--hot);transform:scale(1.12)}.map-name{position:absolute;font:9px "DM Mono";color:#dbc7ca;z-index:2}.map-detail{margin-top:12px}.board{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.evidence-card{min-height:145px;border:1px solid var(--line);border-radius:12px;background:#170f11;padding:16px}.evidence-card.locked{filter:grayscale(1);opacity:.45}.evidence-card b{display:block;color:var(--hot);margin-bottom:8px}.evidence-card p{color:var(--muted);font-size:12px}.dialogue-box{display:grid;grid-template-columns:.7fr 1.3fr;gap:18px}.speaker{font:10px "DM Mono";color:var(--cyan);letter-spacing:2px}.speech{min-height:100px;border-left:3px solid var(--hot);background:#0d090a;padding:16px;color:#dfccd0}.dialogue-options{display:grid;gap:8px}.dialogue-options button{border:1px solid var(--line);background:var(--panel);color:white;text-align:left;border-radius:9px;padding:11px}.timeline{border-left:1px solid var(--hot);margin-left:7px;padding-left:18px}.event{position:relative;margin:0 0 18px}.event:before{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--hot);left:-23px;top:5px}.event time{color:var(--cyan);font:10px "DM Mono"}.event p{margin:5px 0;color:var(--muted)}.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.badge{border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}.badge.locked{opacity:.35}.badge i{display:block;font-size:28px;font-style:normal}.toast{position:fixed;right:18px;bottom:18px;background:#25171a;border:1px solid var(--hot);padding:12px 16px;border-radius:9px;transform:translateY(100px);transition:.3s;z-index:50}.toast.show{transform:none}.footer{text-align:center;color:#68545a;font:9px "DM Mono";letter-spacing:2px;padding:35px 0}@media(max-width:850px){.hero,.grid,.dialogue-box{grid-template-columns:1fr}.chapters{grid-template-columns:1fr}.board{grid-template-columns:1fr 1fr}.badges{grid-template-columns:1fr 1fr}.system{display:none}}@media(max-width:520px){.shell{padding:0 14px 40px}.hero h1{letter-spacing:-3px}.board{grid-template-columns:1fr}.top{height:62px}.brand{font-size:13px}}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="logo">PROJECT <span>:</span> MISSING</div>
-  <div class="status">● SYSTEM ONLINE</div>
-  <div class="langs">
-    <button class="active" onclick="setLang('ru')">RU</button>
-    <button onclick="setLang('de')">DE</button>
-    <button onclick="setLang('en')">EN</button>
-  </div>
-</header>
-
-<main>
-<section id="home" class="screen active">
-  <div class="hero">
-    <div>
-      <div class="eyebrow" data-i="eyebrow">ЗАКРЫТОЕ ДЕЛО № 047-A</div>
-      <h1>PROJECT<br><span>MISSING</span></h1>
-      <p class="subtitle" data-i="intro">Один человек исчез. Семь этапов расследования. Сотни вопросов. Найди правду, пока следы не исчезли навсегда.</p>
-      <button class="primary" onclick="startGame()" data-i="start">НАЧАТЬ РАССЛЕДОВАНИЕ →</button>
-    </div>
-    <div class="panel casebox">
-      <div>
-        <div class="case-label" data-i="casefile">CASE FILE / RAVENSFELD</div>
-        <div class="case-number">047-A</div>
-        <div class="case-meta">
-          <div><span data-i="person">ПРОПАВШИЙ</span> — Daniel Weber</div>
-          <div><span data-i="age">ВОЗРАСТ</span> — 34</div>
-          <div><span data-i="lastseen">ПОСЛЕДНИЙ СЛЕД</span> — 14.06 / 21:00</div>
-          <div><span data-i="status">СТАТУС</span> — <span style="color:var(--red)">UNKNOWN</span></div>
-        </div>
-      </div>
-      <div class="case-label">CONFIDENTIAL // 2026</div>
-    </div>
-  </div>
-
-  <div class="section-title">
-    <h2 data-i="missions">Этапы расследования</h2>
-    <small id="progressText">0 / 7 COMPLETED</small>
-  </div>
-  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
-
-  <div class="layout" style="margin-top:20px">
-    <div class="missions" id="missionGrid"></div>
-    <aside class="sidebar">
-      <div class="panel">
-        <div class="side-title" data-i="stats">СТАТИСТИКА ДЕЛА</div>
-        <div class="stat-row"><span data-i="completed">Выполнено</span><span id="statDone">0 / 7</span></div>
-        <div class="stat-row"><span data-i="clues">Найдено улик</span><span id="statClues">0</span></div>
-        <div class="stat-row"><span data-i="decisions">Решения</span><span id="statChoices">0</span></div>
-      </div>
-      <div class="panel">
-        <div class="side-title" data-i="evidence">СОБРАННЫЕ УЛИКИ</div>
-        <div id="evidenceList" class="quest-text" data-i="noEvidence">Пока улик нет. Начни расследование.</div>
-      </div>
-    </aside>
-  </div>
+<div class="shell">
+<header class="top"><div class="brand">project<span><i>miss1ing</i></span></div><div class="system">● CASE NETWORK ONLINE</div><div class="top-actions"><button class="lang active" data-lang="ru">RU</button><button class="lang" data-lang="de">DE</button><button class="lang" data-lang="en">EN</button><button class="iconbtn" id="reset" title="Сбросить">↻</button></div></header>
+<section id="overview">
+<div class="hero"><div><div class="eyebrow" data-i="eyebrow">ЗАКРЫТОЕ ДЕЛО № 047-A</div><h1>project<br><span>miss1ing</span></h1><p data-i="intro">Десять фаз одного исчезновения. Скрытый противник оставил следы в протоколах и в воспоминаниях основателя проекта.</p><button class="primary" id="start" data-i="start">НАЧАТЬ РАССЛЕДОВАНИЕ →</button></div><div class="panel case-card"><div><div class="eyebrow">CASE FILE / 047-A</div><div class="case-id">047-A</div><div class="meta"><div>ПРОПАВШИЙ — Daniel Weber</div><div>ВОЗРАСТ — 34</div><div>ПОСЛЕДНИЙ СЛЕД — 14.06 / 21:17</div></div></div><div class="eyebrow">CLASSIFIED // 2026</div></div></div>
+<nav class="nav"><button class="tab active" data-view="chapters">ГЛАВЫ</button><button class="tab" data-view="map">КАРТА</button><button class="tab" data-view="board">УЛИКИ</button><button class="tab" data-view="dialogue">РАЗГОВОРЫ</button><button class="tab" data-view="timeline">ХРОНОЛОГИЯ</button><button class="tab" data-view="badges">МЕДАЛИ</button></nav>
+<div class="view active" id="chapters"><h2 data-i="chapters">Этапы расследования</h2><div class="progress"><i id="progress"></i></div><div class="grid" style="margin-top:16px"><div class="chapters" id="chapterList"></div><aside class="panel"><div class="eyebrow" data-i="stats">СТАТИСТИКА ДЕЛА</div><div class="stats"><div class="stat"><span data-i="done">Пройдено</span><b id="doneCount">0/10</b></div><div class="stat"><span data-i="evidence">Улики</span><b id="clueCount">0</b></div><div class="stat"><span data-i="choices">Решения</span><b id="choiceCount">0</b></div></div></aside></div></div>
+<div class="view" id="map"><h2 data-i="map">Интерактивная карта</h2><div class="panel"><div class="map-wrap" id="mapWrap"><button class="map-node" style="left:12%;top:22%" data-place="Квартира" aria-label="Квартира">⌂</button><button class="map-node" style="left:43%;top:58%" data-place="Архив" aria-label="Архив">▤</button><button class="map-node" style="left:73%;top:18%" data-place="Станция" aria-label="Станция">⌁</button><button class="map-node" style="left:79%;top:68%" data-place="Причал" aria-label="Причал">⚓</button><span class="map-name" style="left:16%;top:36%">КВАРТИРА</span><span class="map-name" style="left:40%;top:75%">АРХИВ</span><span class="map-name" style="left:69%;top:36%">СТАНЦИЯ</span><span class="map-name" style="left:72%;top:84%">ПРИЧАЛ</span></div><div class="feedback map-detail" id="mapDetail">Выбери локацию. Карта сохраняет пометки этого сеанса.</div></div></div>
+<div class="view" id="board"><h2 data-i="board">Доска улик</h2><div class="board" id="boardList"></div></div>
+<div class="view" id="dialogue"><h2 data-i="dialogue">Протоколы разговоров</h2><div class="panel dialogue-box"><div><div class="speaker" id="speaker">НЕИЗВЕСТНЫЙ СОБЕСЕДНИК</div><div class="speech" id="speech">«Основатель проекта говорил правду наполовину. Хочешь узнать, кто писал правила?»</div></div><div><div class="dialogue-options" id="dialogueOptions"></div><div class="feedback" id="dialogueFeedback"></div></div></div></div>
+<div class="view" id="timeline"><h2 data-i="timeline">Хронология событий</h2><div class="panel timeline" id="timelineList"></div></div>
+<div class="view" id="badges"><h2 data-i="badges">Медали</h2><div class="badges" id="badgeList"></div></div>
 </section>
-
-<section id="quest" class="screen">
-  <button class="back" onclick="goHome()">← <span data-i="back">Назад к делу</span></button>
-  <div class="panel">
-    <div class="quest-head">
-      <div>
-        <div class="eyebrow" id="questNumber">MISSION 01</div>
-        <h2 id="questTitle">The Disappearance</h2>
-      </div>
-      <div class="mission-icon" id="questIcon">🔎</div>
-    </div>
-    <p class="quest-text" id="questDescription"></p>
-    <div class="clue" id="questClue"></div>
-    <div class="question" id="questQuestion"></div>
-    <div class="answer-list" id="answerList"></div>
-    <div class="feedback" id="feedback"></div>
-    <div class="quest-actions">
-      <button class="primary" id="nextButton" style="display:none" onclick="nextQuest()">ПРОДОЛЖИТЬ →</button>
-      <button class="secondary" onclick="goHome()" data-i="saveExit">Сохранить и выйти</button>
-    </div>
-  </div>
-</section>
-
-<section id="ending" class="screen">
-  <div class="panel ending">
-    <div class="symbol" id="endingIcon">🔍</div>
-    <div class="eyebrow">CASE 047-A // CLOSED</div>
-    <h2 id="endingTitle"></h2>
-    <p id="endingText"></p>
-    <p id="endingStats"></p>
-    <button class="primary" onclick="resetGame()" data-i="restart">НАЧАТЬ ЗАНОВО</button>
-    <button class="secondary" onclick="goHome()" data-i="caseOverview">К делу</button>
-  </div>
-</section>
-
-<div class="footer">PROJECT: MISSING — AN INTERACTIVE DETECTIVE EXPERIENCE</div>
-</main>
-
+<section id="quest" style="display:none"><button class="quest-back" id="questBack">← К делу</button><div class="panel quest"><div class="eyebrow" id="questNum"></div><h2 id="questTitle"></h2><p class="quest-text" id="questText"></p><div class="clue" id="questClue"></div><div id="questQuestion" style="font-weight:800;margin-top:20px"></div><div class="answers" id="answers" style="margin-top:12px"></div><div class="feedback" id="questFeedback"></div><button class="primary" id="next" style="display:none">ПРОДОЛЖИТЬ →</button></div></section>
+<div class="toast" id="toast"></div><footer class="footer">projectmiss1ing — INTERACTIVE DETECTIVE SYSTEM</footer>
+</div>
 <script>
-const translations = {
-ru:{
-eyebrow:"ЗАКРЫТОЕ ДЕЛО № 047-A",intro:"Один человек исчез. Семь этапов расследования. Сотни вопросов. Найди правду, пока следы не исчезли навсегда.",
-start:"НАЧАТЬ РАССЛЕДОВАНИЕ →",casefile:"CASE FILE / RAVENSFELD",person:"ПРОПАВШИЙ",age:"ВОЗРАСТ",lastseen:"ПОСЛЕДНИЙ СЛЕД",status:"СТАТУС",
-missions:"Этапы расследования",stats:"СТАТИСТИКА ДЕЛА",completed:"Выполнено",clues:"Найдено улик",decisions:"Решения",evidence:"СОБРАННЫЕ УЛИКИ",noEvidence:"Пока улик нет. Начни расследование.",back:"Назад к делу",saveExit:"Сохранить и выйти",restart:"НАЧАТЬ ЗАНОВО",caseOverview:"К делу",
-locked:"ЗАКРЫТО",done:"ВЫПОЛНЕНО",available:"ДОСТУПНО",continue:"ПРОДОЛЖИТЬ →",correct:"Верно! Новая улика добавлена в материалы дела.",wrong:"Это не совпадает с найденными данными. Попробуй ещё раз.",need:"Сначала заверши предыдущий этап.",
-quests:[
-["Исчезновение","Daniel Weber не пришёл на работу. Его квартира выглядит так, будто он собирался вернуться. Осмотри последние записи и выясни, когда его видели в последний раз.","ЗАПИСЬ КАМЕРЫ:\n20:45 — Daniel входит в здание.\n21:00 — свет в квартире выключается.\n21:17 — кто-то выходит через главный вход.","Во сколько Daniel в последний раз был замечен в здании?",["20:45","21:00","21:17"],2,"Время выхода из здания — важная отправная точка."],
-["Последнее сообщение","На компьютере Daniel найден черновик письма. Он не был отправлен. В нём говорится о встрече и о человеке, которому нельзя доверять.","ЧЕРНОВИК:\n«Я нашёл несоответствие в отчёте. Встреча состоится в 22:30. Не используй главный вход».","Во сколько должна была состояться встреча?",["20:30","21:17","22:30"],2,"Черновик указывает на встречу в 22:30."],
-["Скрытые связи","В блокноте Daniel есть список из шести имён. Одно имя обведено дважды. Проверь записи и найди человека, с которым Daniel связывался чаще всего.","ЖУРНАЛ ЗВОНКОВ:\nAnna — 2 звонка\nMarkus — 6 звонков\nLaura — 3 звонка\nUnknown — 1 звонок","Кому Daniel звонил чаще всего?",["Anna","Markus","Laura"],1,"Markus оказался самым частым контактом."],
-["Подозреваемые","Трое людей дают разные показания. Только одно из них согласуется с временной линией. Сравни слова свидетелей с записями камер.","ANNA: «Я ушла в 20:30».\nMARKUS: «Я не был там после 20:00».\nLAURA: «Я видела свет в окне в 21:00».","Чьи слова подтверждаются записью о свете в квартире?",["Anna","Markus","Laura"],2,"Показания Laura совпадают с записью."],
-["Последняя локация","На карте города отмечены три места. В сообщении Daniel упоминается старое здание рядом с рекой. Найди нужную локацию.","ЗАМЕТКА:\n«Там, где раньше хранили документы. Рядом с водой. Старые часы всё ещё идут».","Какое место подходит под описание?",["Городская библиотека","Старый архив у реки","Вокзал"],1,"Старый архив у реки подходит под описание."],
-["Секретный архив","Ты нашёл архивную комнату. На столе лежит папка с кодовым замком. На обложке дата — 14.06. В документах повторяется одна и та же последовательность цифр.","АРХИВНАЯ ЗАПИСЬ:\nКод состоит из дня и месяца события.\nСобытие произошло 14 июня.\nФормат: ДДММ","Какой код открывает папку?",["1406","0614","1410"],0,"Папка открыта. Внутри — копия отчёта, которую Daniel пытался сохранить."],
-["Радиосигнал","В архиве обнаружена запись радиосигнала. В ней слышны три коротких сигнала, три длинных и три коротких. Это международный сигнал бедствия SOS. Но рядом есть ещё одна подсказка.","РАСШИФРОВКА:\n... --- ...\nВторая строка: 18 - 1 - 22 - 5 - 14 - 19 - 6 - 5 - 12 - 4\nПодсказка: A=1, B=2, C=3...","Какое слово зашифровано во второй строке?",["RAVENSFELD","DANIELWEBER","MISSINGCASE"],0,"Ты расшифровал название города. Все улики теперь указывают на Ravensfeld."]
-],
-endingTitles:["Правда раскрыта","Частичная разгадка","Дело осталось открытым"],
-endingTexts:["Ты собрал ключевые улики и восстановил события. Daniel оставил достаточно подсказок, чтобы раскрыть тайну. Дело №047-A закрыто.","Ты нашёл часть ответов, но некоторые связи остались неясными. Расследование можно продолжить.","Ты дошёл до конца, но важных улик не хватает. История Daniel пока остаётся загадкой."]
-},
-de:{
-eyebrow:"GESCHLOSSENE AKTE NR. 047-A",intro:"Eine Person ist verschwunden. Sieben Ermittlungsphasen. Viele Fragen. Finde die Wahrheit, bevor alle Spuren verschwinden.",
-start:"ERMITTLUNG STARTEN →",casefile:"CASE FILE / RAVENSFELD",person:"VERMISST",age:"ALTER",lastseen:"LETZTE SPUR",status:"STATUS",
-missions:"Ermittlungsphasen",stats:"FALLSTATISTIK",completed:"Abgeschlossen",clues:"Gefundene Hinweise",decisions:"Entscheidungen",evidence:"GESAMMELTE HINWEISE",noEvidence:"Noch keine Hinweise. Starte die Ermittlung.",back:"Zurück zur Akte",saveExit:"Speichern und verlassen",restart:"NEU STARTEN",caseOverview:"Zur Akte",
-locked:"GESPERRT",done:"ERLEDIGT",available:"VERFÜGBAR",continue:"WEITER →",correct:"Richtig! Ein neuer Hinweis wurde hinzugefügt.",wrong:"Das stimmt nicht mit den Daten überein. Versuch es erneut.",need:"Schließe zuerst die vorherige Mission ab.",
-quests:[
-["Das Verschwinden","Daniel Weber ist nicht zur Arbeit erschienen. Seine Wohnung sieht aus, als wollte er zurückkommen. Untersuche die letzten Aufzeichnungen.","KAMERA:\n20:45 — Daniel betritt das Gebäude.\n21:00 — Das Licht in seiner Wohnung geht aus.\n21:17 — Jemand verlässt den Haupteingang.","Wann wurde Daniel zuletzt im Gebäude gesehen?",["20:45","21:00","21:17"],2,"Der Zeitpunkt des Verlassens ist ein wichtiger Hinweis."],
-["Die letzte Nachricht","Auf Daniels Computer wurde ein nicht gesendeter Entwurf gefunden. Er erwähnt ein Treffen und eine Person, der er nicht vertraut.","ENTWURF:\n„Ich habe eine Unstimmigkeit im Bericht gefunden. Das Treffen findet um 22:30 statt. Benutze nicht den Haupteingang.“","Wann sollte das Treffen stattfinden?",["20:30","21:17","22:30"],2,"Der Entwurf nennt 22:30 Uhr."],
-["Verborgene Verbindungen","In Daniels Notizbuch steht eine Liste mit Namen. Vergleiche die Anrufliste.","ANRUFLISTE:\nAnna — 2 Anrufe\nMarkus — 6 Anrufe\nLaura — 3 Anrufe\nUnknown — 1 Anruf","Wen rief Daniel am häufigsten an?",["Anna","Markus","Laura"],1,"Markus war der häufigste Kontakt."],
-["Die Verdächtigen","Drei Personen machen unterschiedliche Aussagen. Nur eine passt zur Zeitleiste.","ANNA: „Ich ging um 20:30“.\nMARKUS: „Nach 20:00 war ich nicht dort“.\nLAURA: „Um 21:00 sah ich Licht im Fenster“.","Wessen Aussage passt zu den Aufzeichnungen?",["Anna","Markus","Laura"],2,"Lauras Aussage stimmt mit dem Eintrag überein."],
-["Der letzte Ort","Auf einer Karte sind drei Orte markiert. Daniel erwähnt ein altes Gebäude am Fluss.","NOTIZ:\n„Dort, wo früher Dokumente aufbewahrt wurden. Am Wasser. Die alte Uhr läuft noch.“","Welcher Ort passt?",["Stadtbibliothek","Altes Archiv am Fluss","Bahnhof"],1,"Das alte Archiv am Fluss passt zur Beschreibung."],
-["Das geheime Archiv","Du findest einen Ordner mit Zahlenschloss. Das Datum 14.06. erscheint mehrfach.","ARCHIVNOTIZ:\nDer Code besteht aus Tag und Monat.\nEreignis: 14. Juni.\nFormat: TTMM","Welcher Code öffnet den Ordner?",["1406","0614","1410"],0,"Der Ordner ist geöffnet. Darin liegt eine Kopie des Berichts."],
-["Das Radiosignal","Im Archiv findest du eine Funkaufnahme. Drei kurze, drei lange, drei kurze Signale: SOS. Daneben steht eine verschlüsselte Nachricht.","ENTSCHLÜSSELUNG:\n18 - 1 - 22 - 5 - 14 - 19 - 6 - 5 - 12 - 4\nHinweis: A=1, B=2, C=3...","Welches Wort ist verschlüsselt?",["RAVENSFELD","DANIELWEBER","MISSINGCASE"],0,"Du hast den Stadtnamen entschlüsselt. Alle Hinweise führen nach Ravensfeld."]
-],
-endingTitles:["Die Wahrheit ist enthüllt","Teilweise gelöst","Der Fall bleibt offen"],
-endingTexts:["Du hast die wichtigsten Hinweise gesammelt und die Ereignisse rekonstruiert. Fall 047-A ist abgeschlossen.","Du hast einige Antworten gefunden, aber wichtige Zusammenhänge fehlen noch.","Du hast das Ende erreicht, aber es fehlen wichtige Hinweise. Daniels Geschichte bleibt ein Rätsel."]
-},
-en:{
-eyebrow:"CONFIDENTIAL CASE NO. 047-A",intro:"One person has vanished. Seven stages of investigation. Many questions. Find the truth before the traces disappear.",
-start:"START INVESTIGATION →",casefile:"CASE FILE / RAVENSFELD",person:"MISSING PERSON",age:"AGE",lastseen:"LAST TRACE",status:"STATUS",
-missions:"Investigation stages",stats:"CASE STATISTICS",completed:"Completed",clues:"Evidence found",decisions:"Decisions",evidence:"COLLECTED EVIDENCE",noEvidence:"No evidence yet. Start the investigation.",back:"Back to case",saveExit:"Save and exit",restart:"RESTART",caseOverview:"Case overview",
-locked:"LOCKED",done:"COMPLETED",available:"AVAILABLE",continue:"CONTINUE →",correct:"Correct! A new clue has been added to the case.",wrong:"That doesn't match the evidence. Try again.",need:"Complete the previous mission first.",
-quests:[
-["The Disappearance","Daniel Weber failed to show up at work. His apartment looks as if he planned to return. Examine the final records.","CAMERA RECORD:\n20:45 — Daniel enters the building.\n21:00 — The light in his apartment goes out.\n21:17 — Someone leaves through the main entrance.","When was Daniel last seen in the building?",["20:45","21:00","21:17"],2,"The time he left is an important starting point."],
-["The Last Message","A draft email was found on Daniel's computer. It was never sent. It mentions a meeting and someone he cannot trust.","DRAFT:\n“I found an inconsistency in the report. The meeting is at 22:30. Do not use the main entrance.”","When was the meeting supposed to happen?",["20:30","21:17","22:30"],2,"The draft points to 22:30."],
-["Hidden Connections","Daniel's notebook contains a list of names. Compare the call records.","CALL LOG:\nAnna — 2 calls\nMarkus — 6 calls\nLaura — 3 calls\nUnknown — 1 call","Who did Daniel call most often?",["Anna","Markus","Laura"],1,"Markus was the most frequent contact."],
-["The Suspects","Three people give different statements. Only one matches the timeline.","ANNA: “I left at 20:30”.\nMARKUS: “I wasn't there after 20:00”.\nLAURA: “I saw a light in the window at 21:00”.","Whose statement matches the record?",["Anna","Markus","Laura"],2,"Laura's statement matches the record."],
-["The Last Location","A map shows three locations. Daniel mentions an old building near the river.","NOTE:\n“Where documents used to be stored. Near the water. The old clock is still running.”","Which place matches the description?",["City library","Old archive by the river","Train station"],1,"The old archive by the river fits the description."],
-["The Secret Archive","You find a folder with a number lock. The date 14.06 appears several times.","ARCHIVE NOTE:\nThe code is the day and month.\nEvent: June 14.\nFormat: DDMM","Which code opens the folder?",["1406","0614","1410"],0,"The folder opens. Inside is a copy of the report."],
-["The Radio Signal","An old radio recording contains three short, three long and three short signals: SOS. A coded message is written beside it.","DECODE:\n18 - 1 - 22 - 5 - 14 - 19 - 6 - 5 - 12 - 4\nHint: A=1, B=2, C=3...","Which word is encoded?",["RAVENSFELD","DANIELWEBER","MISSINGCASE"],0,"You decoded the city name. Every clue points to Ravensfeld."]
-],
-endingTitles:["The Truth Revealed","Partially Solved","Case Unresolved"],
-endingTexts:["You collected the key evidence and reconstructed the events. Case 047-A is closed.","You found some answers, but important connections remain unclear. The investigation could continue.","You reached the end, but some important evidence is missing. Daniel's story remains a mystery."]
-}
+const quests=[
+["Исчезновение","Daniel Weber не пришёл на работу. Осмотри запись и не дополняй кадр предположениями.","ЗАПИСЬ КАМЕРЫ:\n20:45 — Daniel входит.\n21:00 — свет гаснет.\n21:17 — человек выходит через главный вход; личность не установлена.","Что точно подтверждает запись 21:17?",["Daniel вышел","Неидентифицированный человек вышел","В здании включился свет"],1,"Запись не доказывает личность вышедшего человека."],
+["Последнее сообщение","Черновик упоминает встречу и человека, которому нельзя доверять.","ЧЕРНОВИК:\n«Несоответствие в отчёте. Встреча 22:30. Не используй главный вход».","Во сколько встреча?",["20:30","21:17","22:30"],2,"Черновик называет 22:30."],
+["Скрытые связи","Сравни записи звонков с блокнотом пропавшего.","ЖУРНАЛ:\nAnna — 2\nMarkus — 6\nLaura — 3\nНеизвестный — 1","Кому звонили чаще всего?",["Anna","Markus","Laura"],1,"Markus — самый частый контакт."],
+["Несовпадающие показания","Три свидетеля дают разные версии. Сверь их с камерой.","Anna: ушла в 20:30.\nMarkus: не был после 20:00.\nLaura: видела свет в 21:00.","Чьё показание подтверждается записью?",["Anna","Markus","Laura"],2,"Показание Laura совпадает с записью света."],
+["Последняя локация","Улик приводит к старому объекту у реки.","ЗАМЕТКА:\n«Где хранили документы. У воды. Старые часы идут».","Какая локация подходит?",["Библиотека","Старый архив","Вокзал"],1,"Описание совпадает со старым архивом."],
+["Архивный замок","На папке дата события.","ЗАПИСЬ:\n14 июня.\nКод в формате ДДММ.","Какой код?",["1406","0614","1410"],0,"Папка открыта."],
+["Радиосигнал","В записи слышны три коротких, три длинных и три коротких импульса.","РАСШИФРОВКА:\n18-1-22-5-14-19-6-5-12-4\nA=1, B=2.","Какое слово?",["RAVENSFELD","DANIELWEBER","MISSINGCASE"],0,"Все улики ведут к Ravensfeld."],
+["Архитектура основателя","Архив основания содержит противоречивые проекты. Основатель оставил подпись, но не руководил тем, во что превратилась система.","ПРОТОКОЛ ОСНОВАНИЯ:\nПроект создан под наблюдением основателя.\nПозже управление перешло в автоматический контур.","Кто управляет контуром сейчас?",["Основатель проекта","Скрытый автоматический контур","Только свидетели"],1,"Контур действует как скрытый главный противник."],
+["Разговор с системой","В зашифрованном канале собеседник подражает основателю.","КАЖЕТСЯ:\n«Ты считаешь создателя виновным. Это удобная ошибка».","Как проверить утверждение?",["Принять голос за доказательство","Сопоставить мотив, источник и протокол","Удалить канал"],1,"Голос не является доказательством."],
+["Финальная точка","Карта указывает на станцию контроля. Скрытая система использует несколько оболочек, но один контур координирует их.","ФИНАЛ:\nСтанция получает архивные импульсы.\nПричал — резервный маршрут.\nТочка управления скрыта за дублями.","Где искать центр?",["Причал","Квартира","Станция контроля"],2,"Станция управления — финальная точка."]
+];
+const clues=["Запись 21:17: личность не установлена","Черновик: встреча 22:30","Журнал звонков: Markus","Показания Laura","Старый архив","Код 1406","Расшифровка: Ravensfeld","Протокол основания","Противоречие голоса","Центр управления"];
+const ui={
+ru:{eyebrow:"ЗАКРЫТОЕ ДЕЛО № 047-A",intro:"Десять фаз одного исчезновения. Скрытый противник оставил следы в протоколах и в воспоминаниях основателя проекта.",start:"НАЧАТЬ РАССЛЕДОВАНИЕ →",chapters:"Этапы расследования",stats:"СТАТИСТИКА ДЕЛА",done:"Пройдено",evidence:"Улики",choices:"Решения",map:"Интерактивная карта",board:"Доска улик",dialogue:"Протоколы разговоров",timeline:"Хронология событий",badges:"Медали"},
+de:{eyebrow:"GESCHLOSSENE AKTE NR. 047-A",intro:"Zehn Phasen eines Verschwindens. Ein verborgener Gegner hinterließ Spuren.",start:"ERMITTUNG STARTEN →",chapters:"Ermittlungsphasen",stats:"FALLSTATISTIK",done:"Abgeschlossen",evidence:"Hinweise",choices:"Entscheidungen",map:"Interaktive Karte",board:"Hinweisbrett",dialogue:"Gesprächsprotokolle",timeline:"Chronologie",badges:"Medalien"},
+en:{eyebrow:"CLOSED CASE NO. 047-A",intro:"Ten phases of one disappearance. A hidden antagonist left traces in records and the founder's memories.",start:"START INVESTIGATION →",chapters:"Investigation stages",stats:"CASE STATISTICS",done:"Completed",evidence:"Evidence",choices:"Decisions",map:"Interactive map",board:"Evidence board",dialogue:"Conversation logs",timeline:"Timeline",badges:"Badges"}
 };
-
-let lang="ru";
-let completed=JSON.parse(localStorage.getItem("pm_completed")||"[]");
-let evidence=JSON.parse(localStorage.getItem("pm_evidence")||"[]");
-let decisions=JSON.parse(localStorage.getItem("pm_decisions")||"[]");
-let current=0;
-let answered=false;
-
-const icons=["🔎","✉️","📞","👤","📍","🗄️","📡"];
-const evidenceNames={
-ru:["Запись камеры: 21:17","Черновик письма: встреча в 22:30","Журнал звонков: Markus","Показания Laura","Старый архив у реки","Архивный код 1406","Расшифровка: Ravensfeld"],
-de:["Kameraaufzeichnung: 21:17","E-Mail-Entwurf: Treffen um 22:30","Anrufliste: Markus","Lauras Aussage","Altes Archiv am Fluss","Archivcode 1406","Entschlüsselung: Ravensfeld"],
-en:["Camera record: 21:17","Email draft: meeting at 22:30","Call log: Markus","Laura's statement","Old archive by the river","Archive code 1406","Decoded message: Ravensfeld"]
-};
-
-function save(){
- localStorage.setItem("pm_completed",JSON.stringify(completed));
- localStorage.setItem("pm_evidence",JSON.stringify(evidence));
- localStorage.setItem("pm_decisions",JSON.stringify(decisions));
+let lang="ru",completed=load("pm_done",[]),found=load("pm_found",[]),choices=load("pm_choices",[]),current=0,answered=false;
+function load(k,f){try{return JSON.parse(localStorage.getItem(k))||f}catch{return f}}
+function save(){localStorage.setItem("pm_done",JSON.stringify(completed));localStorage.setItem("pm_found",JSON.stringify(found));localStorage.setItem("pm_choices",JSON.stringify(choices))}
+function toast(t){const x=document.getElementById("toast");x.textContent=t;x.classList.add("show");setTimeout(()=>x.classList.remove("show"),2200)}
+function render(){
+ document.querySelectorAll("[data-i]").forEach(x=>{if(ui[lang][x.dataset.i])x.textContent=ui[lang][x.dataset.i]});
+ const list=document.getElementById("chapterList");list.innerHTML="";
+ quests.forEach((q,i)=>{const d=document.createElement("div"),done=completed.includes(i),locked=i>0&&!completed.includes(i-1);d.className="chapter"+(done?" done":"")+(locked?" locked":"");d.innerHTML=`<span class="chapter-num">MISSION ${String(i+1).padStart(2,"0")}</span><h3>${q[0]}</h3><p>${q[1].slice(0,90)}…</p>`;if(!locked)d.onclick=()=>openQuest(i);list.appendChild(d)});
+ const n=completed.length;document.getElementById("progress").style.width=(n/quests.length*100)+"%";document.getElementById("doneCount").textContent=n+"/10";document.getElementById("clueCount").textContent=found.length;document.getElementById("choiceCount").textContent=choices.length;
+ renderBoard();renderTimeline();renderBadges();
 }
-function setLang(l){
- lang=l;
- document.documentElement.lang=l;
- document.querySelectorAll(".langs button").forEach(b=>b.classList.toggle("active",b.textContent.toLowerCase()===l));
- document.querySelectorAll("[data-i]").forEach(el=>{
-  const key=el.dataset.i;
-  if(translations[l][key])el.textContent=translations[l][key];
- });
- renderGrid();renderStats();
- if(document.getElementById("quest").classList.contains("active"))openQuest(current);
-}
-function show(id){
- document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
- document.getElementById(id).classList.add("active");
-}
-function goHome(){show("home");renderGrid();renderStats();save();}
-function startGame(){
- const next=completed.length===7?0:Math.min(completed.length,6);
- openQuest(next);
-}
-function renderGrid(){
- const t=translations[lang],grid=document.getElementById("missionGrid");
- grid.innerHTML="";
- t.quests.forEach((q,i)=>{
-  const done=completed.includes(i),locked=i>0&&!completed.includes(i-1);
-  const card=document.createElement("div");
-  card.className="mission"+(done?" done":"")+(locked?" locked":"");
-  card.innerHTML=`<div class="mission-top"><span class="mission-num">MISSION 0${i+1}</span><span class="mission-icon">${done?"✓":icons[i]}</span></div><h3>${q[0]}</h3><p>${q[1].slice(0,105)}...</p><span class="tag">${done?t.done:locked?t.locked:t.available}</span>`;
-  if(!locked)card.onclick=()=>openQuest(i);
-  grid.appendChild(card);
- });
-}
-function renderStats(){
- const count=completed.length;
- document.getElementById("progressText").textContent=`${count} / 7 COMPLETED`;
- document.getElementById("progressBar").style.width=(count/7*100)+"%";
- document.getElementById("statDone").textContent=count+" / 7";
- document.getElementById("statClues").textContent=evidence.length;
- document.getElementById("statChoices").textContent=decisions.length;
- const list=document.getElementById("evidenceList");
- if(!evidence.length){list.textContent=translations[lang].noEvidence;return;}
- list.innerHTML=evidence.map(i=>`<div class="evidence"><b>✓ ${evidenceNames[lang][i]}</b></div>`).join("");
-}
-function openQuest(i){
- if(i>0&&!completed.includes(i-1)){alert(translations[lang].need);return;}
- current=i;answered=false;
- const q=translations[lang].quests[i];
- document.getElementById("questNumber").textContent=`MISSION 0${i+1} / 07`;
- document.getElementById("questTitle").textContent=q[0];
- document.getElementById("questIcon").textContent=icons[i];
- document.getElementById("questDescription").textContent=q[1];
- document.getElementById("questClue").textContent=q[2];
- document.getElementById("questQuestion").textContent=q[3];
- document.getElementById("feedback").textContent="";
- document.getElementById("feedback").className="feedback";
- document.getElementById("nextButton").style.display=completed.includes(i)?"inline-block":"none";
- const answers=document.getElementById("answerList");
- answers.innerHTML="";
- q[4].forEach((a,index)=>{
-  const b=document.createElement("button");
-  b.className="answer";b.textContent=a;
-  b.onclick=()=>checkAnswer(index,b);
-  answers.appendChild(b);
- });
- show("quest");
-}
-function checkAnswer(index,button){
- if(answered)return;
- const q=translations[lang].quests[current];
- const feedback=document.getElementById("feedback");
- if(index===q[5]){
-  answered=true;
-  button.classList.add("correct");
-  completed.push(current);
-  evidence.push(current);
-  decisions.push(index);
-  save();
-  feedback.textContent=translations[lang].correct+" "+q[6];
-  feedback.className="feedback good";
-  document.querySelectorAll(".answer").forEach(b=>b.disabled=true);
-  document.getElementById("nextButton").style.display="inline-block";
-  document.getElementById("nextButton").textContent=current===6?"ЗАВЕРШИТЬ ДЕЛО →":translations[lang].continue;
- }else{
-  button.classList.add("wrong");
-  feedback.textContent=translations[lang].wrong;
-  feedback.className="feedback bad";
- }
-}
-function nextQuest(){
- if(current===6){showEnding();return;}
- openQuest(current+1);
-}
-function showEnding(){
- const t=translations[lang];
- let result=completed.length===7?0:completed.length>=5?1:2;
- document.getElementById("endingIcon").textContent=result===0?"🟢":result===1?"🟡":"🔴";
- document.getElementById("endingTitle").textContent=t.endingTitles[result];
- document.getElementById("endingText").textContent=t.endingTexts[result];
- document.getElementById("endingStats").textContent=`${completed.length} / 7 missions · ${evidence.length} evidence`;
- show("ending");
-}
-function resetGame(){
- if(!confirm(lang==="ru"?"Начать заново? Весь прогресс будет удалён.":lang==="de"?"Neu starten? Dein Fortschritt wird gelöscht.":"Start over? Your progress will be deleted."))return;
- completed=[];evidence=[];decisions=[];save();goHome();
-}
-renderGrid();renderStats();
+function openQuest(i){if(i>0&&!completed.includes(i-1)){toast("Сначала завершите предыдущую главу");return}current=i;answered=false;const q=quests[i];document.getElementById("overview").style.display="none";document.getElementById("quest").style.display="block";document.getElementById("questNum").textContent=`MISSION ${String(i+1).padStart(2,"0")} / 10`;document.getElementById("questTitle").textContent=q[0];document.getElementById("questText").textContent=q[1];document.getElementById("questClue").textContent=q[2];document.getElementById("questQuestion").textContent=q[3];document.getElementById("questFeedback").textContent="";document.getElementById("next").style.display=completed.includes(i)?"inline-block":"none";const ans=document.getElementById("answers");ans.innerHTML="";q[4].forEach((a,j)=>{const b=document.createElement("button");b.className="answer";b.textContent=a;b.onclick=()=>check(j,b);ans.appendChild(b)});window.scrollTo(0,0)}
+function check(j,b){if(answered)return;const q=quests[current],f=document.getElementById("questFeedback");if(j===q[5]){answered=true;b.classList.add("correct");if(!completed.includes(current))completed.push(current);if(!found.includes(current))found.push(current);if(!choices.includes(current+"-"+j))choices.push(current+"-"+j);save();f.textName="";f.textContent=q[6];f.className="feedback good";document.querySelectorAll(".answer").forEach(x=>x.disabled=true);document.getElementById("next").style.display="inline-block";toast("Улика добавлена")}else{b.classList.add("wrong");f.textContent="Ответ не совпадает с уликами.";f.className="feedback bad"}}
+document.getElementById("next").onclick=()=>{if(current===quests.length-1){closeQuest();toast(completed.length===10?"Дело завершено":"Финальная точка достигнута")}else openQuest(current+1)};
+function closeQuest(){document.getElementById("quest").style.display="none";document.getElementById("overview").style.display="block";render()}
+document.getElementById("questBack").onclick=closeQuest;
+document.getElementById("start").onclick=()=>openQuest(completed.length===10?0:Math.min(completed.length,9));
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===b.dataset.view))});
+document.querySelectorAll(".lang").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;document.documentElement.lang=lang;document.querySelectorAll(".lang").forEach(x=>x.classList.toggle("active",x===b));render()});
+document.getElementById("reset").onclick=()=>{if(confirm("Сбросить всё сохранение?")){completed=[];found=[];choices=[];save();render();toast("Прогресс сброшен")}};
+document.querySelectorAll(".map-node").forEach(n=>n.onclick=()=>{document.querySelectorAll(".map-node").forEach(x=>x.classList.remove("active"));n.classList.add("active");document.getElementById("mapDetail").textContent=n.dataset.place+": связь добавлена в пометки карты.";});
+function renderBoard(){const root=document.getElementById("boardList");root.innerHTML="";clues.forEach((c,i)=>{const d=document.createElement("div");d.className="evidence-card"+(found.includes(i)?"":" locked");d.innerHTML=`<b>${found.includes(i)?"УЛИКА "+String(i+1).padStart(2,"0"):"НЕРАСКРЫТО"}</b><p>${found.includes(i)?c:"Завершите главу, чтобы раскрыть доказательство."}</p>`;root.appendChild(d)})}
+const timeline=[["20:45","Daniel входит в здание"],["21:00","Свет в квартире гаснет"],["21:17","Неидентифицированный человек выходит"],["22:30","Встреча из черновика"],["14.06","Архивная дата"],["Позже","Автоматический контур выходит из-под контроля"]];
+function renderTimeline(){document.getElementById("timelineList").innerHTML=timeline.map(x=>`<div class="event"><time>${x[0]}</time><p>${x[1]}</p></div>`).join("")}
+const badgeData=[["🔎","Первый след"],["📁","Архивариус"],["🗺","Навигатор"],["🎭","Ловушка распознана"],["🧩","Связь найдена"],["📡","Сигнал снят"],["🕯","Последняя точка"],["♟","Дело закрыто"]];
+function renderBadges(){const root=document.getElementById("badgeList");root.innerHTML="";badgeData.forEach((b,i)=>{const d=document.createElement("div");d.className="badge"+(i>=completed.length?" locked":"");d.innerHTML=`<i>${b[0]}</i><b>${b[1]}</b>`;root.appendChild(d)})}
+const dialogueOptions=[["Проверить источник и мотив","Проверка завершена: голос не является доказательством.",true],["Принять рамку собеседника","Манипулятор получил контроль над темой.",false],["Согласиться с любой версией основателя","Основатель упомянут как источник легенды, но не как доказательство.",false]];
+function renderDialogue(){const root=document.getElementById("dialogueOptions");root.innerHTML="";dialogueOptions.forEach(x=>{const b=document.createElement("button");b.textContent=x[0];b.onclick=()=>{document.getElementById("dialogueFeedback").textContent=x[1];document.getElementById("dialogueFeedback").style.color=x[2]?"var(--green)":"var(--hot)"};root.appendChild(b)})}
+renderDialogue();render();
 </script>
 </body>
 </html>
-
